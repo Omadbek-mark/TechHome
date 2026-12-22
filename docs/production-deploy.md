@@ -28,6 +28,14 @@ Frontend uchun `VITE_API_URL`ni public backend HTTPS origin’iga teng build arg
 3. Staging bazasi va uploads nusxasidan restore mashqini bajaring. Keyingi image nosoz bo‘lsa oldingi image/tag’ga qaytishni tekshiring. Katalog indekslari va mavjud ma’lumot mosligini tasdiqlang.
 4. Release tasdiqlangach, avval backendni chiqarib smoke tekshiruvini bajaring, keyin frontendni chiqaring. Auto-deploy alohida tasdiqdan keyin yoqiladi.
 
+## CI va deploy tokenini yangilash
+
+- Production deploy faqat `master`, muvaffaqiyatli `verify` va `AUTO_DEPLOY_ENABLED=true` bilan bajariladi. Backend CI’dagi `Run workflow` ham shu cheklovlardan o‘tadi; boshqa branchda faqat tekshiruv ishlaydi.
+- Coolify tokeni TechHome production API va frontend servislariga cheklansin; deploy scripti aniq commitni pin qilgani uchun `read`, `write`, `deploy` kerak. Token qiymati faqat ikkala GitHub repository’dagi `COOLIFY_TOKEN` secretiga yoziladi.
+- Token muddati tugashidan oldin yangilang. Sayt ishlayotgan bo‘lsa ham yaroqsiz token keyingi avtomatik deployda `401` beradi.
+- Yangilagach, yaqindagi xato run uchun `Re-run failed jobs` ishlating. GitHub eski runni qayta boshlashga ruxsat bermasa, backendda `Backend CI → Run workflow → master` orqali yangi tekshiruv/deploy boshlang.
+- Deploylar ketma-ket bajariladi. Natijada aniq commit, Coolify `finished` holati va public health uchun HTTP 200 tasdiqlansin; faqat secret saqlanganini muvaffaqiyat deb hisoblamang.
+
 ## Lokal tekshiruv
 
 - Backend typecheck va 79 test o‘tdi. Production image alohida MongoDB replica set bilan `/health`, `/ready`, EJS/CSS/JS, Secure/HttpOnly session cookie, CORS, uploads yozish huquqi va SIGTERM tekshiruvlaridan o‘tdi.

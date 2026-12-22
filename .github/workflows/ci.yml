@@ -1,6 +1,7 @@
 name: Backend CI
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [develop, master, main]
 permissions:
@@ -24,7 +25,7 @@ jobs:
   deploy:
     needs: verify
     if: >-
-      github.event_name == 'push' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       github.ref == 'refs/heads/master' &&
       vars.AUTO_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-22.04
